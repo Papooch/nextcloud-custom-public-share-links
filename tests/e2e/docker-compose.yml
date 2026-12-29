@@ -1,0 +1,38 @@
+# A throwaway Nextcloud with the built release archive installed. Started by scripts/test-e2e.sh.
+#
+# All services share Nextcloud's network. So no port is published, several copies can run at the
+# same time.
+services:
+  nextcloud:
+    image: nextcloud:${NEXTCLOUD_VERSION}-apache
+    # As root the image uses su, which fails in rootless Docker.
+    user: www-data
+    environment:
+      SQLITE_DATABASE: nextcloud
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: &admin-password only-for-this-throwaway-nextcloud
+      NEXTCLOUD_TRUSTED_DOMAINS: localhost
+    volumes:
+      - nextcloud:/var/www/html
+      - ../../build/custom_public_share_links.tar.gz:/custom_public_share_links.tar.gz:ro
+      - ./install-app.sh:/docker-entrypoint-hooks.d/post-installation/install-app.sh:ro
+    healthcheck:
+      test: curl --fail --silent http://localhost/status.php | grep --quiet '"installed":true'
+      interval: 2s
+      start_period: 90s
+
+  playwright:
+    image: mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble
+    profiles: [test]
+    network_mode: service:nextcloud
+    ipc: host
+    working_dir: /app
+    environment:
+      ADMIN_PASSWORD: *admin-password
+      CI:
+    volumes:
+      - ../..:/app
+      - nextcloud:/nextcloud
+
+volumes:
+  nextcloud:

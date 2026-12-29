@@ -1,0 +1,12 @@
+/**
+ * SPDX-FileCopyrightText: 2026 Papooch
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+#custom-public-share-links-url {
+	width: 320px;
+}
+
+.custom-public-share-links-error {
+	color: var(--color-error-text);
+}
