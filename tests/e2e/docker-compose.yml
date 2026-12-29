@@ -12,6 +12,10 @@ services:
       NEXTCLOUD_ADMIN_USER: admin
       NEXTCLOUD_ADMIN_PASSWORD: &admin-password only-for-this-throwaway-nextcloud
       NEXTCLOUD_TRUSTED_DOMAINS: localhost nextcloud.test
+      SMTP_HOST: localhost
+      SMTP_PORT: 1025
+      MAIL_FROM_ADDRESS: nextcloud
+      MAIL_DOMAIN: example.com
     volumes:
       - nextcloud:/var/www/html
       - ../../build/custom_public_share_links.tar.gz:/custom_public_share_links.tar.gz:ro
@@ -21,6 +25,10 @@ services:
       test: curl --fail --silent http://localhost/status.php | grep --quiet '"installed":true'
       interval: 2s
       start_period: 90s
+
+  mail-catcher:
+    image: axllent/mailpit
+    network_mode: service:nextcloud
 
   playwright:
     image: mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble

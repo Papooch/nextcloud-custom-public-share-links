@@ -15,7 +15,7 @@ test.beforeEach(async () => {
 
 test.describe('given no settings in config.php', () => {
 	test('when an admin saves, then valid settings are kept and a bad address is refused', async ({ page }) => {
-		const { form, address, qrCode } = await openSettings(page)
+		const { form, address, qrCode, emails } = await openSettings(page)
 
 		await address.fill(`${PUBLIC}/`)
 		await form.getByText('Replace public links in QR codes').click()
@@ -29,6 +29,7 @@ test.describe('given no settings in config.php', () => {
 		await page.reload()
 		await expect(address).toHaveValue(PUBLIC)
 		await expect(qrCode).toBeChecked()
+		await expect(emails).not.toBeChecked()
 	})
 })
 
@@ -41,13 +42,16 @@ test.describe('given settings in config.php', () => {
 		writeConfigFile({
 			'custom_public_share_links.url': PUBLIC,
 			'custom_public_share_links.rewrite_qr_code': true,
+			'custom_public_share_links.rewrite_emails': false,
 		})
 
-		const { address, qrCode } = await openSettings(page)
+		const { address, qrCode, emails } = await openSettings(page)
 		await expect(address).toHaveValue(PUBLIC)
 		await expect(address).not.toBeEditable()
 		await expect(qrCode).toBeChecked()
 		await expect(qrCode).toBeDisabled()
+		await expect(emails).not.toBeChecked()
+		await expect(emails).toBeDisabled()
 
 		const share = await createShare(admin, await uploadFile(admin))
 		expect(share.url).toMatch(shareLink(PUBLIC, share.token))
@@ -62,5 +66,6 @@ async function openSettings(page: Page) {
 		form,
 		address: form.getByRole('textbox', { name: 'Public address' }),
 		qrCode: form.getByLabel('Replace public links in QR codes'),
+		emails: form.getByLabel('Replace public links in emails'),
 	}
 }

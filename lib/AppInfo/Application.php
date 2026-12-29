@@ -10,12 +10,14 @@ declare(strict_types=1);
 namespace OCA\CustomPublicShareLinks\AppInfo;
 
 use OCA\CustomPublicShareLinks\Listener\LoadFilesPageScriptsListener;
+use OCA\CustomPublicShareLinks\Listener\RewriteEmailLinksListener;
 use OCA\CustomPublicShareLinks\Middleware\RewriteShareApiLinksMiddleware;
 use OCA\Files\Event\LoadAdditionalScriptsEvent;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCP\Mail\Events\BeforeMessageSent;
 
 final class Application extends App implements IBootstrap {
 	public const APP_ID = 'custom_public_share_links';
@@ -29,6 +31,7 @@ final class Application extends App implements IBootstrap {
 		// Global, because the share API belongs to another app (files_sharing).
 		$context->registerMiddleware(RewriteShareApiLinksMiddleware::class, true);
 		$context->registerEventListener(LoadAdditionalScriptsEvent::class, LoadFilesPageScriptsListener::class);
+		$context->registerEventListener(BeforeMessageSent::class, RewriteEmailLinksListener::class);
 	}
 
 	#[\Override]

@@ -10,6 +10,7 @@ declare(strict_types=1);
 /** @var array{
  *     configuredAddress: string, isAddressInvalid: bool, isAddressReadOnly: bool,
  *     shouldRewriteQrCode: bool, isQrCodeReadOnly: bool,
+ *     shouldRewriteEmails: bool, isEmailsReadOnly: bool,
  * } $_ */
 /** @var \OCP\IL10N $l */
 ?>
@@ -35,7 +36,7 @@ declare(strict_types=1);
 
 	<h3><?php p($l->t('Experimental features')); ?></h3>
 	<p class="settings-hint">
-		<?php p($l->t('This relies on Nextcloud internals and may stop working after an update.')); ?>
+		<?php p($l->t('These rely on Nextcloud internals and may stop working after an update.')); ?>
 	</p>
 	<p>
 		<input type="checkbox" class="checkbox" id="custom-public-share-links-qr-code" name="rewriteQrCode"
@@ -43,6 +44,15 @@ declare(strict_types=1);
 			<?php if ($_['isQrCodeReadOnly']) { ?>disabled<?php } ?>>
 		<label for="custom-public-share-links-qr-code"><?php p($l->t('Replace public links in QR codes')); ?></label>
 		<?php if ($_['isQrCodeReadOnly']) { ?>
+			<em><?php p($l->t('Set in config.php')); ?></em>
+		<?php } ?>
+	</p>
+	<p>
+		<input type="checkbox" class="checkbox" id="custom-public-share-links-emails" name="rewriteEmails"
+			<?php if ($_['shouldRewriteEmails']) { ?>checked<?php } ?>
+			<?php if ($_['isEmailsReadOnly']) { ?>disabled<?php } ?>>
+		<label for="custom-public-share-links-emails"><?php p($l->t('Replace public links in emails')); ?></label>
+		<?php if ($_['isEmailsReadOnly']) { ?>
 			<em><?php p($l->t('Set in config.php')); ?></em>
 		<?php } ?>
 	</p>

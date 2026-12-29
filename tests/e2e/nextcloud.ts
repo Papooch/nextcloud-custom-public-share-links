@@ -9,11 +9,13 @@ const ADMIN = 'admin'
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? ''
 const SHARES_PATH = '/ocs/v2.php/apps/files_sharing/api/v1/shares'
 const CONFIG_FILE = '/nextcloud/config/e2e.config.php'
+const MAILPIT = 'http://localhost:8025'
 
-export const SHARE_TYPE = { link: 3 }
+export const SHARE_TYPE = { link: 3, email: 4 }
 
-export type Settings = { url: string, rewriteQrCode: boolean }
+export type Settings = { url: string, rewriteQrCode: boolean, rewriteEmails: boolean }
 export type Share = { id: string, token: string, url?: string, note: string }
+type Email = { Text: string, HTML: string }
 
 /** A share link with this address in front, with or without index.php. */
 export function shareLink(address: string, token: string): RegExp {
@@ -30,7 +32,7 @@ export async function connectAsAdmin(): Promise<APIRequestContext> {
 
 export async function saveSettings(admin: APIRequestContext, settings: Partial<Settings>): Promise<void> {
 	const response = await admin.put('/index.php/apps/custom_public_share_links/settings', {
-		data: { url: '', rewriteQrCode: false, ...settings },
+		data: { url: '', rewriteQrCode: false, rewriteEmails: false, ...settings },
 	})
 	expect(response.status(), await response.text()).toBe(200)
 }
@@ -89,6 +91,18 @@ async function readShareApiAnswer<Answer>(response: Awaited<ReturnType<APIReques
 	expect(response.status(), await response.text()).toBe(200)
 	const answer = await response.json() as { ocs: { data: Answer } }
 	return answer.ocs.data
+}
+
+export async function readEmailTo(admin: APIRequestContext, recipient: string): Promise<Email> {
+	let messageId = ''
+	await expect.poll(async () => {
+		const found = await admin.get(`${MAILPIT}/api/v1/search`, { params: { query: `to:${recipient}` } })
+		const { messages } = await found.json() as { messages: { ID: string }[] }
+		messageId = messages[0]?.ID ?? ''
+		return messageId
+	}).not.toBe('')
+	const message = await admin.get(`${MAILPIT}/api/v1/message/${messageId}`)
+	return await message.json() as Email
 }
 
 export async function logIn(page: Page, nextcloudAddress = NEXTCLOUD): Promise<void> {

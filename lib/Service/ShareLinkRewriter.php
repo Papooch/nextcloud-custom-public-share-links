@@ -22,6 +22,14 @@ final class ShareLinkRewriter {
 	}
 
 	/**
+	 * Rewrites every share link in a plain or HTML text.
+	 */
+	public function rewriteLinksInText(string $text): string {
+		$shareLink = '#' . preg_quote($this->nextcloudAddress, '#') . '(?=' . self::SHARE_PATH . ')#';
+		return $this->replace($shareLink, $this->publicAddress, $text);
+	}
+
+	/**
 	 * Rewrites the "url" fields in a finished JSON or XML answer of the share API.
 	 *
 	 * Notes, labels and file names can't imitate such a field, because their quotes and angle

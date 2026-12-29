@@ -35,6 +35,8 @@ final class AdminSettings implements ISettings {
 			'isAddressReadOnly' => $this->settings->isSetInConfigFile(AppSettings::PUBLIC_ADDRESS),
 			'shouldRewriteQrCode' => $this->settings->shouldRewriteQrCode(),
 			'isQrCodeReadOnly' => $this->settings->isSetInConfigFile(AppSettings::REWRITE_QR_CODE),
+			'shouldRewriteEmails' => $this->settings->shouldRewriteEmails(),
+			'isEmailsReadOnly' => $this->settings->isSetInConfigFile(AppSettings::REWRITE_EMAILS),
 		], TemplateResponse::RENDER_AS_BLANK);
 	}
 
