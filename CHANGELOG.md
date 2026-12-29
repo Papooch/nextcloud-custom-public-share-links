@@ -2,4 +2,8 @@
 
 ## 0.1.0
 
-Not released yet.
+First release, for Nextcloud 34 and 35.
+
+- The copy button, the file request dialog and the mobile and desktop apps give share links with your public address.
+- Experimental, off by default: the public address in QR codes and in share emails.
+- Settings under Administration settings > Sharing, or in `config.php`.
