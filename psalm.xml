@@ -9,4 +9,7 @@
 	<extraFiles>
 		<directory name="vendor/nextcloud/ocp"/>
 	</extraFiles>
+	<stubs>
+		<file name="tests/stubs/files-app.php"/>
+	</stubs>
 </psalm>

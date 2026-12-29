@@ -8,6 +8,7 @@
 
 Nextcloud builds share links from the address shown in the browser. So a link copied at `https://cloud.lan` starts with `https://cloud.lan`, and has to be edited before it is shared. This app replaces public share links with the configured address in:
 
+- the copy button in Files and the file request dialog
 - the mobile and desktop apps, and other clients of the share API
 
 Set the address under **Administration settings > Sharing**, with `occ` or in `config.php`.]]></description>

@@ -13,6 +13,8 @@ export default defineConfig({
 		baseURL: 'http://localhost',
 		locale: 'en-US',
 		viewport: { width: 1400, height: 900 },
+		permissions: ['clipboard-read', 'clipboard-write'],
 		screenshot: 'only-on-failure',
+		launchOptions: { args: ['--host-resolver-rules=MAP nextcloud.test 127.0.0.1'] },
 	},
 })

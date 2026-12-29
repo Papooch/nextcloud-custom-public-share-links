@@ -52,6 +52,13 @@ export async function uploadFile(admin: APIRequestContext): Promise<string> {
 	return fileName
 }
 
+export async function createFolder(admin: APIRequestContext): Promise<string> {
+	const folderName = randomUUID()
+	const response = await admin.fetch(`/remote.php/dav/files/${ADMIN}/${folderName}`, { method: 'MKCOL' })
+	expect(response.status()).toBe(201)
+	return folderName
+}
+
 export async function createShare(
 	admin: APIRequestContext,
 	fileName: string,
@@ -84,10 +91,18 @@ async function readShareApiAnswer<Answer>(response: Awaited<ReturnType<APIReques
 	return answer.ocs.data
 }
 
-export async function logIn(page: Page): Promise<void> {
-	await page.goto('/index.php/login')
+export async function logIn(page: Page, nextcloudAddress = NEXTCLOUD): Promise<void> {
+	await page.goto(`${nextcloudAddress}/index.php/login`)
 	await page.locator('input[name=user]').fill(ADMIN)
 	await page.locator('input[name=password]').fill(ADMIN_PASSWORD)
 	await page.locator('button[type=submit]').click()
 	await page.waitForURL((url) => !url.pathname.includes('/login'), { waitUntil: 'commit' })
+}
+
+export async function openSharingTab(page: Page, fileName: string, nextcloudAddress = NEXTCLOUD): Promise<void> {
+	await page.goto(`${nextcloudAddress}/index.php/apps/files/files`)
+	const row = page.locator(`[data-cy-files-list-row-name="${fileName}"]`)
+	await row.locator('[data-cy-files-list-row-actions] button[aria-label="Actions"]').click()
+	await page.locator('[data-cy-files-list-row-action="details"] button').click()
+	await page.getByRole('tab', { name: 'Sharing' }).click()
 }

@@ -1,7 +1,7 @@
 # A throwaway Nextcloud with the built release archive installed. Started by scripts/test-e2e.sh.
 #
 # All services share Nextcloud's network. So no port is published, several copies can run at the
-# same time.
+# same time, and the browser sees Nextcloud on localhost, where the clipboard works without HTTPS.
 services:
   nextcloud:
     image: nextcloud:${NEXTCLOUD_VERSION}-apache
@@ -11,11 +11,12 @@ services:
       SQLITE_DATABASE: nextcloud
       NEXTCLOUD_ADMIN_USER: admin
       NEXTCLOUD_ADMIN_PASSWORD: &admin-password only-for-this-throwaway-nextcloud
-      NEXTCLOUD_TRUSTED_DOMAINS: localhost
+      NEXTCLOUD_TRUSTED_DOMAINS: localhost nextcloud.test
     volumes:
       - nextcloud:/var/www/html
       - ../../build/custom_public_share_links.tar.gz:/custom_public_share_links.tar.gz:ro
       - ./install-app.sh:/docker-entrypoint-hooks.d/post-installation/install-app.sh:ro
+      - ./subfolder.apache.conf:/etc/apache2/conf-enabled/subfolder.conf:ro
     healthcheck:
       test: curl --fail --silent http://localhost/status.php | grep --quiet '"installed":true'
       interval: 2s

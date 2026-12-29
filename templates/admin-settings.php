@@ -15,7 +15,7 @@ declare(strict_types=1);
 <form id="custom-public-share-links" class="section">
 	<h2><?php p($l->t('Custom Public Share Links')); ?></h2>
 	<p class="settings-hint">
-		<?php p($l->t('Replaces all public share links so they will use this address, instead of the default one. Works for mobile and desktop apps, and other clients of the share API.')); ?>
+		<?php p($l->t('Replaces all public share links so they will use this address, instead of the default one. Works for the copy button, mobile and desktop apps, and other clients of the share API.')); ?>
 	</p>
 
 	<p>

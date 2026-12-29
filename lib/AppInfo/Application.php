@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace OCA\CustomPublicShareLinks\AppInfo;
 
+use OCA\CustomPublicShareLinks\Listener\LoadFilesPageScriptsListener;
 use OCA\CustomPublicShareLinks\Middleware\RewriteShareApiLinksMiddleware;
+use OCA\Files\Event\LoadAdditionalScriptsEvent;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
@@ -26,6 +28,7 @@ final class Application extends App implements IBootstrap {
 	public function register(IRegistrationContext $context): void {
 		// Global, because the share API belongs to another app (files_sharing).
 		$context->registerMiddleware(RewriteShareApiLinksMiddleware::class, true);
+		$context->registerEventListener(LoadAdditionalScriptsEvent::class, LoadFilesPageScriptsListener::class);
 	}
 
 	#[\Override]
