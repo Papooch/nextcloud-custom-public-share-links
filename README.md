@@ -1,12 +1,12 @@
 # Custom Public Share Links
 
-A Nextcloud app to replace public share links with a custom address.
+A Nextcloud app to rewrite public share links to use a public address.
 
 Made for people who use Nextcloud on a private address (LAN or VPN) and expose only the
 share pages on a second, public one.
 
 Nextcloud builds share links from the address shown in the browser. So a link copied at
-`https://cloud.lan` starts with `https://cloud.lan`, and has to be edited before it is shared. This app replaces all public share links with the configured address, so:
+`https://cloud.lan` starts with `https://cloud.lan`, and has to be edited before it is shared. This app rewrites all public share links to use the public address, so:
 
 ```text
 https://cloud.lan/index.php/s/AbC123
@@ -15,7 +15,7 @@ becomes
 ```
 https://share.example.com/index.php/s/AbC123
 ```
-Optionally, QR codes and links in share emails can also be rewritten to use the public address.
+Optionally, public share links in QR codes and share emails can also be rewritten.
 
 ![The settings](docs/settings.png)
 
@@ -50,8 +50,8 @@ Under **Administration settings > Sharing**
 ### With `occ`:
 
 ```sh
-occ config:app:set custom_public_share_links url --value=https://share.example.com
-occ config:app:set custom_public_share_links rewrite_qr_code --value=true --type=boolean
+occ config:app:set custom_public_share_links public_address --value=https://share.example.com
+occ config:app:set custom_public_share_links rewrite_qr_codes --value=true --type=boolean
 occ config:app:set custom_public_share_links rewrite_emails --value=true --type=boolean
 ```
 
@@ -59,8 +59,8 @@ occ config:app:set custom_public_share_links rewrite_emails --value=true --type=
 Values in `config.php` take precedence over everything else and are read-only on the settings page:
 
 ```php
-'custom_public_share_links.url' => 'https://share.example.com',
-'custom_public_share_links.rewrite_qr_code' => true,
+'custom_public_share_links.public_address' => 'https://share.example.com',
+'custom_public_share_links.rewrite_qr_codes' => true,
 'custom_public_share_links.rewrite_emails' => true,
 ```
 

@@ -28,13 +28,13 @@ final class AdminSettingsPage implements ISettings {
 		Util::addScript(Application::APP_ID, 'main-admin-settings');
 		Util::addStyle(Application::APP_ID, 'admin-settings');
 
-		$configuredAddress = $this->settings->getPublicAddressAsEntered();
+		$enteredAddress = $this->settings->getPublicAddressAsEntered();
 		return new TemplateResponse(Application::APP_ID, 'admin-settings', [
-			'configuredAddress' => $configuredAddress,
-			'isAddressInvalid' => $configuredAddress !== '' && $this->settings->getPublicAddress() === null,
+			'enteredAddress' => $enteredAddress,
+			'isAddressInvalid' => $enteredAddress !== '' && $this->settings->getPublicAddress() === null,
 			'isAddressReadOnly' => $this->settings->isSetInConfigFile(AppSettings::PUBLIC_ADDRESS),
-			'shouldRewriteQrCode' => $this->settings->shouldRewriteQrCode(),
-			'isQrCodeReadOnly' => $this->settings->isSetInConfigFile(AppSettings::REWRITE_QR_CODE),
+			'shouldRewriteQrCodes' => $this->settings->shouldRewriteQrCodes(),
+			'isQrCodesReadOnly' => $this->settings->isSetInConfigFile(AppSettings::REWRITE_QR_CODES),
 			'shouldRewriteEmails' => $this->settings->shouldRewriteEmails(),
 			'isEmailsReadOnly' => $this->settings->isSetInConfigFile(AppSettings::REWRITE_EMAILS),
 		], TemplateResponse::RENDER_AS_BLANK);

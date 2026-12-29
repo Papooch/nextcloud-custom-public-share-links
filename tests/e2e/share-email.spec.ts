@@ -14,7 +14,7 @@ test.describe('given a public address', () => {
 		{ rewriteEmails: true, expectedAddress: PUBLIC, otherAddress: NEXTCLOUD },
 	]) {
 		test(`when a share is emailed with rewriteEmails=${rewriteEmails}, then its links start with ${expectedAddress}`, async () => {
-			await saveSettings(admin, { url: PUBLIC, rewriteEmails })
+			await saveSettings(admin, { publicAddress: PUBLIC, rewriteEmails })
 			const recipient = `${randomUUID()}@example.com`
 
 			const share = await createShare(admin, await uploadFile(admin), { shareType: SHARE_TYPE.email, shareWith: recipient })

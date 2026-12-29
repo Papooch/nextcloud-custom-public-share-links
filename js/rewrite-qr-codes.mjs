@@ -16,7 +16,7 @@ let isFailureLogged = false
  *
  * @param {import('./rewrite-share-link.mjs').Addresses} addresses
  */
-export function observePageToRewriteQrCode(addresses) {
+export function observePageToRewriteQrCodes(addresses) {
 	new MutationObserver(() => rewriteQrCode(addresses)).observe(document.documentElement, {
 		childList: true,
 		subtree: true,
@@ -50,6 +50,6 @@ function rewriteQrCode(addresses) {
 function logFailureOnce() {
 	if (!isFailureLogged) {
 		isFailureLogged = true
-		console.warn('custom_public_share_links: this Nextcloud version draws QR codes differently, so they keep its own address')
+		console.warn('custom_public_share_links: this Nextcloud version draws QR codes differently, so they keep the private address')
 	}
 }

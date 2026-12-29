@@ -13,7 +13,7 @@ test.beforeAll(async () => {
 })
 
 test.beforeEach(async () => {
-	await saveSettings(admin, { url: 'https://saved.example.com' })
+	await saveSettings(admin, { publicAddress: 'https://saved.example.com' })
 })
 
 test.describe('given no settings in config.php', () => {
@@ -21,7 +21,7 @@ test.describe('given no settings in config.php', () => {
 		const { form, address, qrCode, emails } = await openSettings(page)
 
 		await address.fill(`${PUBLIC}/`)
-		await form.getByText('Replace public links in QR codes').click()
+		await form.getByText('Rewrite public share links in QR codes').click()
 		await expect(address).toBeInViewport()
 		await form.getByRole('button', { name: 'Save' }).click()
 		await expect(form.getByRole('status')).toHaveText('Saved')
@@ -44,8 +44,8 @@ test.describe('given settings in config.php', () => {
 
 	test('when the page is opened, then they are read-only, and they win over the saved ones', async ({ page }) => {
 		writeConfigFile({
-			'custom_public_share_links.url': PUBLIC,
-			'custom_public_share_links.rewrite_qr_code': true,
+			'custom_public_share_links.public_address': PUBLIC,
+			'custom_public_share_links.rewrite_qr_codes': true,
 			'custom_public_share_links.rewrite_emails': false,
 		})
 
@@ -69,7 +69,7 @@ async function openSettings(page: Page) {
 	return {
 		form,
 		address: form.getByRole('textbox', { name: 'Public address' }),
-		qrCode: form.getByLabel('Replace public links in QR codes'),
-		emails: form.getByLabel('Replace public links in emails'),
+		qrCode: form.getByLabel('Rewrite public share links in QR codes'),
+		emails: form.getByLabel('Rewrite public share links in emails'),
 	}
 }

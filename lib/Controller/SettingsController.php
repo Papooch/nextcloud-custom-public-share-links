@@ -11,8 +11,8 @@ namespace OCA\CustomPublicShareLinks\Controller;
 
 use OCA\CustomPublicShareLinks\AppInfo\Application;
 use OCA\CustomPublicShareLinks\Exception\InvalidPublicAddressException;
+use OCA\CustomPublicShareLinks\Model\PublicAddress;
 use OCA\CustomPublicShareLinks\Service\AppSettings;
-use OCA\CustomPublicShareLinks\Service\PublicAddress;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
@@ -32,18 +32,18 @@ final class SettingsController extends Controller {
 	/**
 	 * Admins only, which is Nextcloud's default for controllers.
 	 *
-	 * @return JSONResponse<Http::STATUS_OK, array{url: string}, array{}>|JSONResponse<Http::STATUS_UNPROCESSABLE_ENTITY, array{message: string}, array{}>
+	 * @return JSONResponse<Http::STATUS_OK, array{publicAddress: string}, array{}>|JSONResponse<Http::STATUS_UNPROCESSABLE_ENTITY, array{message: string}, array{}>
 	 */
 	#[FrontpageRoute(verb: 'PUT', url: '/settings')]
-	public function save(string $url, bool $rewriteQrCode, bool $rewriteEmails): JSONResponse {
+	public function save(string $publicAddress, bool $rewriteQrCodes, bool $rewriteEmails): JSONResponse {
 		try {
-			$publicAddress = trim($url) === '' ? null : PublicAddress::fromString($url);
+			$validAddress = trim($publicAddress) === '' ? null : PublicAddress::fromString($publicAddress);
 		} catch (InvalidPublicAddressException) {
 			return new JSONResponse([
 				'message' => $this->l10n->t('Enter an address such as https://share.example.com, without a user name, query or fragment.'),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		}
-		$this->settings->save($publicAddress, $rewriteQrCode, $rewriteEmails);
-		return new JSONResponse(['url' => $this->settings->getPublicAddressAsEntered()]);
+		$this->settings->save($validAddress, $rewriteQrCodes, $rewriteEmails);
+		return new JSONResponse(['publicAddress' => $this->settings->getPublicAddressAsEntered()]);
 	}
 }

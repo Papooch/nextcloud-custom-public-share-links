@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Breaking: the setting `url` is now `public_address`, and `rewrite_qr_code` is now `rewrite_qr_codes`. Set them again after the update.
+- Clearer texts on the settings page.
+
 ## 0.1.2
 
 - Fixed: after an update of the app, browsers could keep using old copies of its scripts.

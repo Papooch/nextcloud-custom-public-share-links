@@ -13,7 +13,7 @@ const MAILPIT = 'http://localhost:8025'
 
 export const SHARE_TYPE = { link: 3, email: 4 }
 
-export type Settings = { url: string, rewriteQrCode: boolean, rewriteEmails: boolean }
+export type Settings = { publicAddress: string, rewriteQrCodes: boolean, rewriteEmails: boolean }
 export type Share = { id: string, token: string, url?: string, note: string }
 type Email = { Text: string, HTML: string }
 
@@ -32,7 +32,7 @@ export async function connectAsAdmin(): Promise<APIRequestContext> {
 
 export async function saveSettings(admin: APIRequestContext, settings: Partial<Settings>): Promise<void> {
 	const response = await admin.put('/index.php/apps/custom_public_share_links/settings', {
-		data: { url: '', rewriteQrCode: false, rewriteEmails: false, ...settings },
+		data: { publicAddress: '', rewriteQrCodes: false, rewriteEmails: false, ...settings },
 	})
 	expect(response.status(), await response.text()).toBe(200)
 }

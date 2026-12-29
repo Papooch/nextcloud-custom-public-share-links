@@ -11,6 +11,7 @@ namespace OCA\CustomPublicShareLinks\Service;
 
 use OCA\CustomPublicShareLinks\AppInfo\Application;
 use OCA\CustomPublicShareLinks\Exception\InvalidPublicAddressException;
+use OCA\CustomPublicShareLinks\Model\PublicAddress;
 use OCP\IAppConfig;
 use OCP\IConfig;
 use Psr\Log\LoggerInterface;
@@ -20,8 +21,8 @@ use Psr\Log\LoggerInterface;
  * one saved on the settings page.
  */
 final class AppSettings {
-	public const PUBLIC_ADDRESS = 'url';
-	public const REWRITE_QR_CODE = 'rewrite_qr_code';
+	public const PUBLIC_ADDRESS = 'public_address';
+	public const REWRITE_QR_CODES = 'rewrite_qr_codes';
 	public const REWRITE_EMAILS = 'rewrite_emails';
 
 	private bool $isInvalidAddressLogged = false;
@@ -37,12 +38,12 @@ final class AppSettings {
 	 * @return PublicAddress|null null when the address is not set or not valid, which turns the app off
 	 */
 	public function getPublicAddress(): ?PublicAddress {
-		$configuredAddress = $this->getPublicAddressAsEntered();
-		if ($configuredAddress === '') {
+		$enteredAddress = $this->getPublicAddressAsEntered();
+		if ($enteredAddress === '') {
 			return null;
 		}
 		try {
-			return PublicAddress::fromString($configuredAddress);
+			return PublicAddress::fromString($enteredAddress);
 		} catch (InvalidPublicAddressException $exception) {
 			$this->logInvalidAddressOnce($exception);
 			return null;
@@ -59,8 +60,8 @@ final class AppSettings {
 		return trim($this->appConfig->getValueString(Application::APP_ID, self::PUBLIC_ADDRESS));
 	}
 
-	public function shouldRewriteQrCode(): bool {
-		return $this->getFlag(self::REWRITE_QR_CODE);
+	public function shouldRewriteQrCodes(): bool {
+		return $this->getFlag(self::REWRITE_QR_CODES);
 	}
 
 	public function shouldRewriteEmails(): bool {
@@ -74,12 +75,12 @@ final class AppSettings {
 	/**
 	 * Saves the values, except those set in config.php: the settings page shows them read-only.
 	 */
-	public function save(?PublicAddress $publicAddress, bool $shouldRewriteQrCode, bool $shouldRewriteEmails): void {
+	public function save(?PublicAddress $publicAddress, bool $shouldRewriteQrCodes, bool $shouldRewriteEmails): void {
 		if (!$this->isSetInConfigFile(self::PUBLIC_ADDRESS)) {
 			$this->appConfig->setValueString(Application::APP_ID, self::PUBLIC_ADDRESS, $publicAddress->value ?? '');
 		}
-		if (!$this->isSetInConfigFile(self::REWRITE_QR_CODE)) {
-			$this->appConfig->setValueBool(Application::APP_ID, self::REWRITE_QR_CODE, $shouldRewriteQrCode);
+		if (!$this->isSetInConfigFile(self::REWRITE_QR_CODES)) {
+			$this->appConfig->setValueBool(Application::APP_ID, self::REWRITE_QR_CODES, $shouldRewriteQrCodes);
 		}
 		if (!$this->isSetInConfigFile(self::REWRITE_EMAILS)) {
 			$this->appConfig->setValueBool(Application::APP_ID, self::REWRITE_EMAILS, $shouldRewriteEmails);
@@ -102,7 +103,7 @@ final class AppSettings {
 			return;
 		}
 		$this->isInvalidAddressLogged = true;
-		$this->logger->warning('Share links keep the address of this Nextcloud: ' . $exception->getMessage(), [
+		$this->logger->warning('Share links keep the private address: ' . $exception->getMessage(), [
 			'app' => Application::APP_ID,
 			'exception' => $exception,
 		]);

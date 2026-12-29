@@ -20,7 +20,7 @@ use OCP\Mail\IMessage;
 use Psr\Log\LoggerInterface;
 
 /**
- * Puts the public address into the share links of outgoing emails.
+ * Rewrites the share links in outgoing emails to the public address.
  *
  * Nextcloud has no public way to read an email's text, so this uses a method of its private
  * message class. That is why the feature is off by default. If the method is gone after an
@@ -77,7 +77,7 @@ final class RewriteEmailLinksListener implements IEventListener {
 			return;
 		}
 		$this->isFailureLogged = true;
-		$this->logger->error('Could not put the public address into an email', [
+		$this->logger->error('Could not rewrite the share links in an email', [
 			'app' => Application::APP_ID,
 			'exception' => $exception,
 		]);

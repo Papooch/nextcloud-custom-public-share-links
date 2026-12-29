@@ -10,7 +10,8 @@ declare(strict_types=1);
 namespace OCA\CustomPublicShareLinks\Service;
 
 /**
- * Swaps the address in front of share links. Other links to the same Nextcloud stay as they are.
+ * Rewrites share links from the private to the public address. Other links to the same Nextcloud
+ * stay as they are.
  */
 final class ShareLinkRewriter {
 	private const SHARE_PATH = '(?:/index\.php)?/s/[A-Za-z0-9-]++(?!\w)';

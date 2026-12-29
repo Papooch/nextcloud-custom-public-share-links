@@ -17,7 +17,7 @@ test.beforeAll(async () => {
 
 test.describe('given a public address', () => {
 	test.beforeEach(async () => {
-		await saveSettings(admin, { url: PUBLIC })
+		await saveSettings(admin, { publicAddress: PUBLIC })
 	})
 
 	test('when a link is copied, then it is public, while the QR code and other copied text are not', async ({ page }) => {
@@ -67,7 +67,7 @@ test.describe('given a public address', () => {
 
 		await openShareInFiles(page)
 
-		await expect.poll(() => scripts.map((url) => url.pathname.split('/').at(-1))).toContain('rewrite-qr-code.mjs')
+		await expect.poll(() => scripts.map((url) => url.pathname.split('/').at(-1))).toContain('rewrite-qr-codes.mjs')
 		expect(scripts.filter((url) => !url.searchParams.has('v')).map(String)).toEqual([])
 	})
 
@@ -92,7 +92,7 @@ test.describe('given a public address', () => {
 
 test.describe('given a public address that is used in QR codes', () => {
 	test('when a QR code is shown, then it holds the public link', async ({ page }) => {
-		await saveSettings(admin, { url: PUBLIC, rewriteQrCode: true })
+		await saveSettings(admin, { publicAddress: PUBLIC, rewriteQrCodes: true })
 		const share = await openShareInFiles(page)
 
 		await openQrCode(page)
@@ -103,7 +103,7 @@ test.describe('given a public address that is used in QR codes', () => {
 
 test.describe('given no public address', () => {
 	test('when a link is copied, then it is the link of this Nextcloud', async ({ page }) => {
-		await saveSettings(admin, { url: '' })
+		await saveSettings(admin, { publicAddress: '' })
 		const share = await openShareInFiles(page)
 
 		await copyPublicLink(page)

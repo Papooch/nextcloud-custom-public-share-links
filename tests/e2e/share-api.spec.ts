@@ -12,7 +12,7 @@ test.beforeAll(async () => {
 
 test.describe('given a public address', () => {
 	test('when an app creates, renames and lists a share link, then only its url changes', async () => {
-		await saveSettings(admin, { url: PUBLIC })
+		await saveSettings(admin, { publicAddress: PUBLIC })
 		const fileName = await uploadFile(admin)
 		const noteLikeAnUrlField = `"url":"${NEXTCLOUD}/s/abc" <url>${NEXTCLOUD}/s/abc</url>`
 
@@ -38,14 +38,14 @@ test.describe('given no usable public address', () => {
 	})
 
 	test('when it is empty, then links stay as they are', async () => {
-		await saveSettings(admin, { url: '' })
+		await saveSettings(admin, { publicAddress: '' })
 		const share = await createShare(admin, await uploadFile(admin))
 		expect(share.url).toMatch(shareLink(NEXTCLOUD, share.token))
 	})
 
 	test('when config.php has an invalid one, then links stay as they are', async () => {
-		await saveSettings(admin, { url: PUBLIC })
-		writeConfigFile({ 'custom_public_share_links.url': 'share.example.com' })
+		await saveSettings(admin, { publicAddress: PUBLIC })
+		writeConfigFile({ 'custom_public_share_links.public_address': 'share.example.com' })
 		const share = await createShare(admin, await uploadFile(admin))
 		expect(share.url).toMatch(shareLink(NEXTCLOUD, share.token))
 	})

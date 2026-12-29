@@ -18,7 +18,7 @@ use OCP\IRequest;
 use Psr\Log\LoggerInterface;
 
 /**
- * Puts the public address into the share API's answers, which the mobile and desktop apps show.
+ * Rewrites the share links in the share API's answers, which the mobile and desktop apps show.
  */
 final class RewriteShareApiLinksMiddleware extends Middleware {
 	private const SHARE_API_PATH = '#^/apps/files_sharing/api/v1/shares(?:/|$)#';
@@ -42,7 +42,7 @@ final class RewriteShareApiLinksMiddleware extends Middleware {
 		try {
 			return $this->rewriterFactory->createFromSettings()?->rewriteUrlFieldsInApiAnswer($output) ?? $output;
 		} catch (\Throwable $exception) {
-			$this->logger->error('Could not put the public address into the share API answer', [
+			$this->logger->error('Could not rewrite the share links in the share API answer', [
 				'app' => Application::APP_ID,
 				'exception' => $exception,
 			]);

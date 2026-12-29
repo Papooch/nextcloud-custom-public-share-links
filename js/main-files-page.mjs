@@ -7,9 +7,9 @@
 // their own. Every script has to be listed in LoadFilesPageScriptsListener.php too.
 
 import { patchClipboardToRewriteLinks, patchPromptToRewriteLinks } from './rewrite-copied-links.mjs'
-import { observePageToRewriteQrCode } from './rewrite-qr-code.mjs'
+import { observePageToRewriteQrCodes } from './rewrite-qr-codes.mjs'
 
-const { webRoot, publicAddress, shouldRewriteQrCode } = window.OCP.InitialState.loadState('custom_public_share_links', 'files-page')
+const { webRoot, publicAddress, shouldRewriteQrCodes } = window.OCP.InitialState.loadState('custom_public_share_links', 'files-page')
 
 const addresses = {
 	// Nextcloud builds links from the address in the browser's address bar, so this does the same.
@@ -24,6 +24,6 @@ window.addEventListener('DOMContentLoaded', () => {
 	patchPromptToRewriteLinks(addresses)
 })
 
-if (shouldRewriteQrCode) {
-	observePageToRewriteQrCode(addresses)
+if (shouldRewriteQrCodes) {
+	observePageToRewriteQrCodes(addresses)
 }

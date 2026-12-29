@@ -6,8 +6,8 @@
 const APP_ID = 'custom_public_share_links'
 
 const form = /** @type {HTMLFormElement} */ (document.getElementById('custom-public-share-links'))
-const addressInput = /** @type {HTMLInputElement} */ (document.getElementById('custom-public-share-links-url'))
-const qrCodeCheckbox = /** @type {HTMLInputElement} */ (document.getElementById('custom-public-share-links-qr-code'))
+const addressInput = /** @type {HTMLInputElement} */ (document.getElementById('custom-public-share-links-public-address'))
+const qrCodesCheckbox = /** @type {HTMLInputElement} */ (document.getElementById('custom-public-share-links-qr-codes'))
 const emailsCheckbox = /** @type {HTMLInputElement} */ (document.getElementById('custom-public-share-links-emails'))
 const result = /** @type {HTMLElement} */ (document.getElementById('custom-public-share-links-result'))
 
@@ -33,8 +33,8 @@ async function saveSettings() {
 			requesttoken: window.OC.requestToken,
 		},
 		body: JSON.stringify({
-			url: addressInput.value,
-			rewriteQrCode: qrCodeCheckbox.checked,
+			publicAddress: addressInput.value,
+			rewriteQrCodes: qrCodesCheckbox.checked,
 			rewriteEmails: emailsCheckbox.checked,
 		}),
 	})
@@ -42,7 +42,7 @@ async function saveSettings() {
 	if (!response.ok) {
 		throw new Error(answer.message || window.t(APP_ID, 'The settings could not be saved.'))
 	}
-	return answer.url
+	return answer.publicAddress
 }
 
 /** @param {string} message */

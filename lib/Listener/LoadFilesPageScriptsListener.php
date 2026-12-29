@@ -28,7 +28,7 @@ final class LoadFilesPageScriptsListener implements IEventListener {
 	 * The entry point, main-files-page, and every script it imports. Nextcloud adds a version to the
 	 * address of the scripts listed here, so that browsers don't use an old copy after an update.
 	 */
-	private const SCRIPTS = ['main-files-page', 'rewrite-copied-links', 'rewrite-qr-code', 'rewrite-share-link'];
+	private const SCRIPTS = ['main-files-page', 'rewrite-copied-links', 'rewrite-qr-codes', 'rewrite-share-link'];
 
 	public function __construct(
 		private AppSettings $settings,
@@ -46,7 +46,7 @@ final class LoadFilesPageScriptsListener implements IEventListener {
 		$this->initialState->provideInitialState('files-page', [
 			'webRoot' => $this->urlGenerator->getWebroot(),
 			'publicAddress' => $publicAddress->value,
-			'shouldRewriteQrCode' => $this->settings->shouldRewriteQrCode(),
+			'shouldRewriteQrCodes' => $this->settings->shouldRewriteQrCodes(),
 		]);
 
 		foreach (self::SCRIPTS as $script) {
