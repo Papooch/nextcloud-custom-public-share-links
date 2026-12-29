@@ -56,6 +56,21 @@ test.describe('given a public address', () => {
 		await expect.poll(() => readClipboard(page)).toContain(`${PUBLIC}/`)
 	})
 
+	test('when Files is opened, then browsers can tell each script from the one before an update', async ({ page }) => {
+		const scripts: URL[] = []
+		page.on('request', (request) => {
+			const url = new URL(request.url())
+			if (url.pathname.includes('/custom_public_share_links/js/')) {
+				scripts.push(url)
+			}
+		})
+
+		await openShareInFiles(page)
+
+		await expect.poll(() => scripts.map((url) => url.pathname.split('/').at(-1))).toContain('rewrite-qr-code.mjs')
+		expect(scripts.filter((url) => !url.searchParams.has('v')).map(String)).toEqual([])
+	})
+
 	test.describe('and Nextcloud in a subfolder', () => {
 		test.beforeEach(() => {
 			writeConfigFile({ overwritewebroot: '/nextcloud' })
@@ -97,11 +112,11 @@ test.describe('given no public address', () => {
 	})
 })
 
-async function openShareInFiles(page: Page, nextcloudAddress = NEXTCLOUD): Promise<Share> {
+async function openShareInFiles(page: Page, privateAddress = NEXTCLOUD): Promise<Share> {
 	const fileName = await uploadFile(admin)
 	const share = await createShare(admin, fileName)
-	await logIn(page, nextcloudAddress)
-	await openSharingTab(page, fileName, nextcloudAddress)
+	await logIn(page, privateAddress)
+	await openSharingTab(page, fileName, privateAddress)
 	return share
 }
 

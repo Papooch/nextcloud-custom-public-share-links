@@ -29,11 +29,11 @@ final class ShareLinkRewriterFromSettings {
 	 */
 	public function createIfAddressIsSet(): ?ShareLinkRewriter {
 		$publicAddress = $this->settings->getPublicAddress();
-		$nextcloudAddress = $this->getAddressUsedInShareLinks();
-		if ($publicAddress === null || $nextcloudAddress === null) {
+		$privateAddress = $this->getAddressUsedInShareLinks();
+		if ($publicAddress === null || $privateAddress === null) {
 			return null;
 		}
-		return new ShareLinkRewriter($nextcloudAddress, $publicAddress->value);
+		return new ShareLinkRewriter($privateAddress, $publicAddress->value);
 	}
 
 	/**

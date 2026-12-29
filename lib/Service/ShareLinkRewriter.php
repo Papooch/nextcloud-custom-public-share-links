@@ -16,7 +16,7 @@ final class ShareLinkRewriter {
 	private const SHARE_PATH = '(?:/index\.php)?/s/[A-Za-z0-9-]++(?!\w)';
 
 	public function __construct(
-		private string $nextcloudAddress,
+		private string $privateAddress,
 		private string $publicAddress,
 	) {
 	}
@@ -25,7 +25,7 @@ final class ShareLinkRewriter {
 	 * Rewrites every share link in a plain or HTML text.
 	 */
 	public function rewriteLinksInText(string $text): string {
-		$shareLink = '#' . preg_quote($this->nextcloudAddress, '#') . '(?=' . self::SHARE_PATH . ')#';
+		$shareLink = '#' . preg_quote($this->privateAddress, '#') . '(?=' . self::SHARE_PATH . ')#';
 		return $this->replace($shareLink, $this->publicAddress, $text);
 	}
 
@@ -37,8 +37,8 @@ final class ShareLinkRewriter {
 	 */
 	public function rewriteUrlFieldsInApiAnswer(string $answer): string {
 		$jsonPath = str_replace('/', '\\\\/', self::SHARE_PATH);
-		$jsonField = '#(?<="url":")' . preg_quote($this->escapeForJson($this->nextcloudAddress), '#') . '(?=' . $jsonPath . '")#';
-		$xmlField = '#(?<=<url>)' . preg_quote($this->nextcloudAddress, '#') . '(?=' . self::SHARE_PATH . '</url>)#';
+		$jsonField = '#(?<="url":")' . preg_quote($this->escapeForJson($this->privateAddress), '#') . '(?=' . $jsonPath . '")#';
+		$xmlField = '#(?<=<url>)' . preg_quote($this->privateAddress, '#') . '(?=' . self::SHARE_PATH . '</url>)#';
 
 		$answerWithJsonRewritten = $this->replace($jsonField, $this->escapeForJson($this->publicAddress), $answer);
 		return $this->replace($xmlField, $this->publicAddress, $answerWithJsonRewritten);

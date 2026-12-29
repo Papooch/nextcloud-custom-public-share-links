@@ -105,16 +105,16 @@ export async function readEmailTo(admin: APIRequestContext, recipient: string): 
 	return await message.json() as Email
 }
 
-export async function logIn(page: Page, nextcloudAddress = NEXTCLOUD): Promise<void> {
-	await page.goto(`${nextcloudAddress}/index.php/login`)
+export async function logIn(page: Page, privateAddress = NEXTCLOUD): Promise<void> {
+	await page.goto(`${privateAddress}/index.php/login`)
 	await page.locator('input[name=user]').fill(ADMIN)
 	await page.locator('input[name=password]').fill(ADMIN_PASSWORD)
 	await page.locator('button[type=submit]').click()
 	await page.waitForURL((url) => !url.pathname.includes('/login'), { waitUntil: 'commit' })
 }
 
-export async function openSharingTab(page: Page, fileName: string, nextcloudAddress = NEXTCLOUD): Promise<void> {
-	await page.goto(`${nextcloudAddress}/index.php/apps/files/files`)
+export async function openSharingTab(page: Page, fileName: string, privateAddress = NEXTCLOUD): Promise<void> {
+	await page.goto(`${privateAddress}/index.php/apps/files/files`)
 	const row = page.locator(`[data-cy-files-list-row-name="${fileName}"]`)
 	await row.locator('[data-cy-files-list-row-actions] button[aria-label="Actions"]').click()
 	await page.locator('[data-cy-files-list-row-action="details"] button').click()

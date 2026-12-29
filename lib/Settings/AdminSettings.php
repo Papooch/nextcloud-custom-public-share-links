@@ -25,7 +25,7 @@ final class AdminSettings implements ISettings {
 
 	#[\Override]
 	public function getForm(): TemplateResponse {
-		Util::addScript(Application::APP_ID, 'save-admin-settings');
+		Util::addScript(Application::APP_ID, 'main-admin-settings');
 		Util::addStyle(Application::APP_ID, 'admin-settings');
 
 		$configuredAddress = $this->settings->getConfiguredAddress();

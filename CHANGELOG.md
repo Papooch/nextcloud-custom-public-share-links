@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Fixed: after an update of the app, browsers could keep using old copies of its scripts.
+
 ## 0.1.1
 
 - Fixed: in Firefox, clicking a checkbox on the settings page scrolled the page out of view.

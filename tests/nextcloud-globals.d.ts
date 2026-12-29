@@ -1,6 +1,6 @@
 /** The parts of Nextcloud's browser API that the app's scripts use. */
 interface Window {
-	OCP: { InitialState: { loadState(appId: string, key: string): { webRoot: string, publicAddress: string } } }
+	OCP: { InitialState: { loadState(appId: string, key: string): { webRoot: string, publicAddress: string, shouldRewriteQrCode: boolean } } }
 	OC: { generateUrl(path: string): string, requestToken: string }
 	t(appId: string, text: string): string
 }

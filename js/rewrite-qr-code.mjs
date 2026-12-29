@@ -3,28 +3,35 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-// Loaded only when the admin has switched on QR codes, because it relies on Nextcloud internals.
+// Used only when the admin has switched on QR codes, because it relies on Nextcloud internals.
 
-import { addresses } from './addresses-from-server.mjs'
 import { rewriteIfShareLink } from './rewrite-share-link.mjs'
 
 const QR_CODE_IMAGE = '.qr-code-dialog__img'
 
 let isFailureLogged = false
 
-// Nextcloud sets its own link again whenever it redraws the dialog, so every change is checked.
-new MutationObserver(rewriteQrCode).observe(document.documentElement, {
-	childList: true,
-	subtree: true,
-	attributes: true,
-	attributeFilter: ['src'],
-})
+/**
+ * Nextcloud sets its own link again whenever it redraws the dialog, so every change is checked.
+ *
+ * @param {import('./rewrite-share-link.mjs').Addresses} addresses
+ */
+export function observePageToRewriteQrCode(addresses) {
+	new MutationObserver(() => rewriteQrCode(addresses)).observe(document.documentElement, {
+		childList: true,
+		subtree: true,
+		attributes: true,
+		attributeFilter: ['src'],
+	})
+}
 
 /**
  * Nextcloud has no public way to change the QR code, so this sets the link inside its Vue
  * component, which then draws the code again.
+ *
+ * @param {import('./rewrite-share-link.mjs').Addresses} addresses
  */
-function rewriteQrCode() {
+function rewriteQrCode(addresses) {
 	const image = document.querySelector(QR_CODE_IMAGE)
 	if (!image) {
 		return

@@ -4,7 +4,7 @@ import { rewriteIfShareLink } from '../../js/rewrite-share-link.mjs'
 
 const NEXTCLOUD = 'https://cloud.lan:8443/nextcloud'
 const PUBLIC = 'https://share.example.com'
-const addresses = { nextcloudAddress: NEXTCLOUD, publicAddress: PUBLIC }
+const addresses = { privateAddress: NEXTCLOUD, publicAddress: PUBLIC }
 
 describe('given a share link', () => {
 	for (const path of ['/s/AbC123', '/index.php/s/holiday-photos', '/s/AbC123?dir=/a#b']) {
