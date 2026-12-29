@@ -16,3 +16,32 @@
 .custom-public-share-links-error {
 	color: var(--color-error-text);
 }
+
+/* Keeps the real checkbox, which Nextcloud hides off-screen, level with its label. Otherwise Firefox
+   scrolls the whole page out of view when the checkbox gets focus. */
+#custom-public-share-links p {
+	position: relative;
+}
+
+/* Plain checkboxes look older than the Vue ones that Nextcloud uses on the rest of the page, so the
+   rules below copy the look of those. */
+#custom-public-share-links label {
+	color: var(--color-main-text);
+}
+
+#custom-public-share-links .checkbox + label::before {
+	border: 2px solid var(--color-primary-element);
+	border-radius: 2px;
+}
+
+#custom-public-share-links .checkbox:disabled + label {
+	opacity: 0.5;
+}
+
+#custom-public-share-links .checkbox:disabled + label::before {
+	border-color: var(--color-main-text);
+}
+
+#custom-public-share-links .checkbox:disabled:not(:checked) + label::before {
+	background-color: transparent !important;
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed: in Firefox, clicking a checkbox on the settings page scrolled the page out of view.
+- The checkboxes look like the others on the page.
+
 ## 0.1.0
 
 First release, for Nextcloud 34 and 35.

@@ -14,7 +14,7 @@ Nextcloud builds share links from the address shown in the browser. So a link co
 - links in share emails (experimental, off by default)
 
 Set the address under **Administration settings > Sharing**, with `occ` or in `config.php`.]]></description>
-	<version>0.1.0</version>
+	<version>0.1.1</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author homepage="https://github.com/Papooch">Papooch</author>
 	<namespace>CustomPublicShareLinks</namespace>

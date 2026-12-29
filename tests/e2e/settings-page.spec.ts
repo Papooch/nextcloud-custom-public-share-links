@@ -3,6 +3,9 @@ import {
 	PUBLIC, connectAsAdmin, createShare, logIn, removeConfigFile, saveSettings, shareLink, uploadFile, writeConfigFile,
 } from './nextcloud.ts'
 
+// Firefox, because it is the browser that scrolls to a focused checkbox even when that is off-screen.
+test.use({ browserName: 'firefox', permissions: [], launchOptions: {} })
+
 let admin: APIRequestContext
 
 test.beforeAll(async () => {
@@ -14,11 +17,12 @@ test.beforeEach(async () => {
 })
 
 test.describe('given no settings in config.php', () => {
-	test('when an admin saves, then valid settings are kept and a bad address is refused', async ({ page }) => {
+	test('when an admin saves, then the page stays in view, valid settings are kept and a bad address is refused', async ({ page }) => {
 		const { form, address, qrCode, emails } = await openSettings(page)
 
 		await address.fill(`${PUBLIC}/`)
 		await form.getByText('Replace public links in QR codes').click()
+		await expect(address).toBeInViewport()
 		await form.getByRole('button', { name: 'Save' }).click()
 		await expect(form.getByRole('status')).toHaveText('Saved')
 
