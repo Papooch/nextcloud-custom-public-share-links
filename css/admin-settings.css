@@ -3,6 +3,12 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+#custom-public-share-links h3 {
+	margin-top: 16px;
+	font-size: 1em;
+	font-weight: bold;
+}
+
 #custom-public-share-links-url {
 	width: 320px;
 }

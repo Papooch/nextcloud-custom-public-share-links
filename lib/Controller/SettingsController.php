@@ -35,7 +35,7 @@ final class SettingsController extends Controller {
 	 * @return JSONResponse<Http::STATUS_OK, array{url: string}, array{}>|JSONResponse<Http::STATUS_UNPROCESSABLE_ENTITY, array{message: string}, array{}>
 	 */
 	#[FrontpageRoute(verb: 'PUT', url: '/settings')]
-	public function save(string $url): JSONResponse {
+	public function save(string $url, bool $rewriteQrCode): JSONResponse {
 		try {
 			$publicAddress = trim($url) === '' ? null : PublicAddress::fromString($url);
 		} catch (InvalidPublicAddressException) {
@@ -43,7 +43,7 @@ final class SettingsController extends Controller {
 				'message' => $this->l10n->t('Enter an address such as https://share.example.com, without a user name, query or fragment.'),
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		}
-		$this->settings->save($publicAddress);
+		$this->settings->save($publicAddress, $rewriteQrCode);
 		return new JSONResponse(['url' => $this->settings->getConfiguredAddress()]);
 	}
 }

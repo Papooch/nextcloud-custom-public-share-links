@@ -33,6 +33,8 @@ final class AdminSettings implements ISettings {
 			'configuredAddress' => $configuredAddress,
 			'isAddressInvalid' => $configuredAddress !== '' && $this->settings->getPublicAddress() === null,
 			'isAddressReadOnly' => $this->settings->isSetInConfigFile(AppSettings::PUBLIC_ADDRESS),
+			'shouldRewriteQrCode' => $this->settings->shouldRewriteQrCode(),
+			'isQrCodeReadOnly' => $this->settings->isSetInConfigFile(AppSettings::REWRITE_QR_CODE),
 		], TemplateResponse::RENDER_AS_BLANK);
 	}
 

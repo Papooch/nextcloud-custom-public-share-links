@@ -12,7 +12,7 @@ const CONFIG_FILE = '/nextcloud/config/e2e.config.php'
 
 export const SHARE_TYPE = { link: 3 }
 
-export type Settings = { url: string }
+export type Settings = { url: string, rewriteQrCode: boolean }
 export type Share = { id: string, token: string, url?: string, note: string }
 
 /** A share link with this address in front, with or without index.php. */
@@ -30,13 +30,13 @@ export async function connectAsAdmin(): Promise<APIRequestContext> {
 
 export async function saveSettings(admin: APIRequestContext, settings: Partial<Settings>): Promise<void> {
 	const response = await admin.put('/index.php/apps/custom_public_share_links/settings', {
-		data: { url: '', ...settings },
+		data: { url: '', rewriteQrCode: false, ...settings },
 	})
 	expect(response.status(), await response.text()).toBe(200)
 }
 
 /** Values here win over the settings page, as they do in config.php. */
-export function writeConfigFile(values: Record<string, string>): void {
+export function writeConfigFile(values: Record<string, string | boolean>): void {
 	writeFileSync(CONFIG_FILE, `<?php $CONFIG = json_decode('${JSON.stringify(values)}', true);`)
 }
 

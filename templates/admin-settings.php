@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 /** @var array{
  *     configuredAddress: string, isAddressInvalid: bool, isAddressReadOnly: bool,
+ *     shouldRewriteQrCode: bool, isQrCodeReadOnly: bool,
  * } $_ */
 /** @var \OCP\IL10N $l */
 ?>
@@ -31,6 +32,20 @@ declare(strict_types=1);
 	<?php if ($_['isAddressInvalid']) { ?>
 		<p class="custom-public-share-links-error"><?php p($l->t('This address is not valid, default address will be used.')); ?></p>
 	<?php } ?>
+
+	<h3><?php p($l->t('Experimental features')); ?></h3>
+	<p class="settings-hint">
+		<?php p($l->t('This relies on Nextcloud internals and may stop working after an update.')); ?>
+	</p>
+	<p>
+		<input type="checkbox" class="checkbox" id="custom-public-share-links-qr-code" name="rewriteQrCode"
+			<?php if ($_['shouldRewriteQrCode']) { ?>checked<?php } ?>
+			<?php if ($_['isQrCodeReadOnly']) { ?>disabled<?php } ?>>
+		<label for="custom-public-share-links-qr-code"><?php p($l->t('Replace public links in QR codes')); ?></label>
+		<?php if ($_['isQrCodeReadOnly']) { ?>
+			<em><?php p($l->t('Set in config.php')); ?></em>
+		<?php } ?>
+	</p>
 
 	<button type="submit" class="primary"><?php p($l->t('Save')); ?></button>
 	<span id="custom-public-share-links-result" role="status"></span>

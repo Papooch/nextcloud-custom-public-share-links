@@ -4,3 +4,8 @@ interface Window {
 	OC: { generateUrl(path: string): string, requestToken: string }
 	t(appId: string, text: string): string
 }
+
+/** Set by Vue 2 on the root element of each of its components. */
+interface Element {
+	__vue__?: { value?: unknown }
+}

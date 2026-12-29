@@ -7,6 +7,7 @@ const APP_ID = 'custom_public_share_links'
 
 const form = /** @type {HTMLFormElement} */ (document.getElementById('custom-public-share-links'))
 const addressInput = /** @type {HTMLInputElement} */ (document.getElementById('custom-public-share-links-url'))
+const qrCodeCheckbox = /** @type {HTMLInputElement} */ (document.getElementById('custom-public-share-links-qr-code'))
 const result = /** @type {HTMLElement} */ (document.getElementById('custom-public-share-links-result'))
 
 form.addEventListener('submit', async (event) => {
@@ -32,6 +33,7 @@ async function saveSettings() {
 		},
 		body: JSON.stringify({
 			url: addressInput.value,
+			rewriteQrCode: qrCodeCheckbox.checked,
 		}),
 	})
 	const answer = await response.json()

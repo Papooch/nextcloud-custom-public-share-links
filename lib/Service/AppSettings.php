@@ -20,6 +20,7 @@ use Psr\Log\LoggerInterface;
  */
 final class AppSettings {
 	public const PUBLIC_ADDRESS = 'url';
+	public const REWRITE_QR_CODE = 'rewrite_qr_code';
 
 	private bool $isInvalidAddressLogged = false;
 
@@ -56,17 +57,31 @@ final class AppSettings {
 		return trim($this->appConfig->getValueString(Application::APP_ID, self::PUBLIC_ADDRESS));
 	}
 
+	public function shouldRewriteQrCode(): bool {
+		return $this->getFlag(self::REWRITE_QR_CODE);
+	}
+
 	public function isSetInConfigFile(string $key): bool {
 		return $this->systemConfig->getSystemValue($this->configFileKey($key), null) !== null;
 	}
 
 	/**
-	 * Saves the address, unless config.php has one: the settings page then shows it read-only.
+	 * Saves the values, except those set in config.php: the settings page shows them read-only.
 	 */
-	public function save(?PublicAddress $publicAddress): void {
+	public function save(?PublicAddress $publicAddress, bool $shouldRewriteQrCode): void {
 		if (!$this->isSetInConfigFile(self::PUBLIC_ADDRESS)) {
 			$this->appConfig->setValueString(Application::APP_ID, self::PUBLIC_ADDRESS, $publicAddress->value ?? '');
 		}
+		if (!$this->isSetInConfigFile(self::REWRITE_QR_CODE)) {
+			$this->appConfig->setValueBool(Application::APP_ID, self::REWRITE_QR_CODE, $shouldRewriteQrCode);
+		}
+	}
+
+	private function getFlag(string $key): bool {
+		if ($this->isSetInConfigFile($key)) {
+			return $this->systemConfig->getSystemValueBool($this->configFileKey($key));
+		}
+		return $this->appConfig->getValueBool(Application::APP_ID, $key);
 	}
 
 	private function configFileKey(string $key): string {

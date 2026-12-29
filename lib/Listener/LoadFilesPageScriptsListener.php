@@ -42,5 +42,8 @@ final class LoadFilesPageScriptsListener implements IEventListener {
 			'publicAddress' => $publicAddress->value,
 		]);
 		Util::addScript(Application::APP_ID, 'rewrite-copied-links');
+		if ($this->settings->shouldRewriteQrCode()) {
+			Util::addScript(Application::APP_ID, 'rewrite-qr-code');
+		}
 	}
 }

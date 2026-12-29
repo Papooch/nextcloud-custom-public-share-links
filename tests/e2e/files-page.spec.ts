@@ -1,4 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
+import jsQR from 'jsqr'
+import { PNG } from 'pngjs'
 import {
 	NEXTCLOUD, PUBLIC, connectAsAdmin, createFolder, createShare, logIn, openSharingTab,
 	removeConfigFile, saveSettings, shareLink, uploadFile, writeConfigFile, type Share,
@@ -18,7 +20,7 @@ test.describe('given a public address', () => {
 		await saveSettings(admin, { url: PUBLIC })
 	})
 
-	test('when a link is copied, then it is public, while other copied text stays as it is', async ({ page }) => {
+	test('when a link is copied, then it is public, while the QR code and other copied text are not', async ({ page }) => {
 		const share = await openShareInFiles(page)
 
 		await copyPublicLink(page)
@@ -27,6 +29,9 @@ test.describe('given a public address', () => {
 		const internalLink = `${NEXTCLOUD}/index.php/f/1`
 		await page.evaluate((text) => navigator.clipboard.writeText(text), internalLink)
 		expect(await readClipboard(page)).toBe(internalLink)
+
+		await openQrCode(page)
+		await expect.poll(() => readQrCode(page)).toMatch(shareLink(NEXTCLOUD, share.token))
 	})
 
 	test('when a link is copied on plain HTTP, then it is public', async ({ page }) => {
@@ -70,6 +75,17 @@ test.describe('given a public address', () => {
 	})
 })
 
+test.describe('given a public address that is used in QR codes', () => {
+	test('when a QR code is shown, then it holds the public link', async ({ page }) => {
+		await saveSettings(admin, { url: PUBLIC, rewriteQrCode: true })
+		const share = await openShareInFiles(page)
+
+		await openQrCode(page)
+
+		await expect.poll(() => readQrCode(page)).toMatch(shareLink(PUBLIC, share.token))
+	})
+})
+
 test.describe('given no public address', () => {
 	test('when a link is copied, then it is the link of this Nextcloud', async ({ page }) => {
 		await saveSettings(admin, { url: '' })
@@ -105,6 +121,17 @@ async function createFileRequest(page: Page): Promise<void> {
 	await dialog.getByRole('button', { name: 'Copy', exact: true }).click()
 }
 
+async function openQrCode(page: Page): Promise<void> {
+	await page.getByRole('button', { name: 'Actions for' }).first().click()
+	await page.getByRole('menuitem', { name: 'Generate QR code' }).click()
+}
+
 async function readClipboard(page: Page): Promise<string> {
 	return page.evaluate(() => navigator.clipboard.readText())
+}
+
+async function readQrCode(page: Page): Promise<string> {
+	const dataUrl = await page.locator('.qr-code-dialog__img').getAttribute('src') ?? ''
+	const image = PNG.sync.read(Buffer.from(dataUrl.split(',')[1] ?? '', 'base64'))
+	return jsQR.default(new Uint8ClampedArray(image.data), image.width, image.height)?.data ?? ''
 }

@@ -10,6 +10,7 @@ Nextcloud builds share links from the address shown in the browser. So a link co
 
 - the copy button in Files and the file request dialog
 - the mobile and desktop apps, and other clients of the share API
+- QR codes (experimental, off by default)
 
 Set the address under **Administration settings > Sharing**, with `occ` or in `config.php`.]]></description>
 	<version>0.1.0</version>
