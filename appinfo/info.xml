@@ -30,6 +30,6 @@ Set the address under **Administration settings > Sharing**, with `occ` or in `c
 		<nextcloud min-version="34" max-version="35"/>
 	</dependencies>
 	<settings>
-		<admin>OCA\CustomPublicShareLinks\Settings\AdminSettings</admin>
+		<admin>OCA\CustomPublicShareLinks\Settings\AdminSettingsPage</admin>
 	</settings>
 </info>

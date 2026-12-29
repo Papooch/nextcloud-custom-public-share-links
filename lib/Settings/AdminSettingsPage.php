@@ -15,7 +15,7 @@ use OCP\AppFramework\Http\TemplateResponse;
 use OCP\Settings\ISettings;
 use OCP\Util;
 
-final class AdminSettings implements ISettings {
+final class AdminSettingsPage implements ISettings {
 	private const PRIORITY = 90;
 
 	public function __construct(
@@ -28,7 +28,7 @@ final class AdminSettings implements ISettings {
 		Util::addScript(Application::APP_ID, 'main-admin-settings');
 		Util::addStyle(Application::APP_ID, 'admin-settings');
 
-		$configuredAddress = $this->settings->getConfiguredAddress();
+		$configuredAddress = $this->settings->getPublicAddressAsEntered();
 		return new TemplateResponse(Application::APP_ID, 'admin-settings', [
 			'configuredAddress' => $configuredAddress,
 			'isAddressInvalid' => $configuredAddress !== '' && $this->settings->getPublicAddress() === null,

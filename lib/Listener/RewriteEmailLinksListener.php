@@ -12,7 +12,7 @@ namespace OCA\CustomPublicShareLinks\Listener;
 use OCA\CustomPublicShareLinks\AppInfo\Application;
 use OCA\CustomPublicShareLinks\Service\AppSettings;
 use OCA\CustomPublicShareLinks\Service\ShareLinkRewriter;
-use OCA\CustomPublicShareLinks\Service\ShareLinkRewriterFromSettings;
+use OCA\CustomPublicShareLinks\Service\ShareLinkRewriterFactory;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\Mail\Events\BeforeMessageSent;
@@ -33,7 +33,7 @@ final class RewriteEmailLinksListener implements IEventListener {
 
 	public function __construct(
 		private AppSettings $settings,
-		private ShareLinkRewriterFromSettings $rewriterFromSettings,
+		private ShareLinkRewriterFactory $rewriterFactory,
 		private LoggerInterface $logger,
 	) {
 	}
@@ -44,7 +44,7 @@ final class RewriteEmailLinksListener implements IEventListener {
 			return;
 		}
 		try {
-			$rewriter = $this->rewriterFromSettings->createIfAddressIsSet();
+			$rewriter = $this->rewriterFactory->createFromSettings();
 			if ($rewriter !== null) {
 				$this->rewriteBodies($event->getMessage(), $rewriter);
 			}

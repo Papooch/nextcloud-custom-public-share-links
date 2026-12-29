@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace OCA\CustomPublicShareLinks\Tests;
 
-use OCA\CustomPublicShareLinks\Service\InvalidPublicAddressException;
+use OCA\CustomPublicShareLinks\Exception\InvalidPublicAddressException;
 use OCA\CustomPublicShareLinks\Service\PublicAddress;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

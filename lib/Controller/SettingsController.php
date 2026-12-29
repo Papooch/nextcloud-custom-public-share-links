@@ -10,8 +10,8 @@ declare(strict_types=1);
 namespace OCA\CustomPublicShareLinks\Controller;
 
 use OCA\CustomPublicShareLinks\AppInfo\Application;
+use OCA\CustomPublicShareLinks\Exception\InvalidPublicAddressException;
 use OCA\CustomPublicShareLinks\Service\AppSettings;
-use OCA\CustomPublicShareLinks\Service\InvalidPublicAddressException;
 use OCA\CustomPublicShareLinks\Service\PublicAddress;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -44,6 +44,6 @@ final class SettingsController extends Controller {
 			], Http::STATUS_UNPROCESSABLE_ENTITY);
 		}
 		$this->settings->save($publicAddress, $rewriteQrCode, $rewriteEmails);
-		return new JSONResponse(['url' => $this->settings->getConfiguredAddress()]);
+		return new JSONResponse(['url' => $this->settings->getPublicAddressAsEntered()]);
 	}
 }

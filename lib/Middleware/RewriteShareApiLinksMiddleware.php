@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace OCA\CustomPublicShareLinks\Middleware;
 
 use OCA\CustomPublicShareLinks\AppInfo\Application;
-use OCA\CustomPublicShareLinks\Service\ShareLinkRewriterFromSettings;
+use OCA\CustomPublicShareLinks\Service\ShareLinkRewriterFactory;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Middleware;
 use OCP\AppFramework\OCSController;
@@ -25,7 +25,7 @@ final class RewriteShareApiLinksMiddleware extends Middleware {
 
 	public function __construct(
 		private IRequest $request,
-		private ShareLinkRewriterFromSettings $rewriterFromSettings,
+		private ShareLinkRewriterFactory $rewriterFactory,
 		private LoggerInterface $logger,
 	) {
 	}
@@ -40,7 +40,7 @@ final class RewriteShareApiLinksMiddleware extends Middleware {
 			return $output;
 		}
 		try {
-			return $this->rewriterFromSettings->createIfAddressIsSet()?->rewriteUrlFieldsInApiAnswer($output) ?? $output;
+			return $this->rewriterFactory->createFromSettings()?->rewriteUrlFieldsInApiAnswer($output) ?? $output;
 		} catch (\Throwable $exception) {
 			$this->logger->error('Could not put the public address into the share API answer', [
 				'app' => Application::APP_ID,

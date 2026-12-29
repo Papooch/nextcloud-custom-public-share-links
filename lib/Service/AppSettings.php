@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace OCA\CustomPublicShareLinks\Service;
 
 use OCA\CustomPublicShareLinks\AppInfo\Application;
+use OCA\CustomPublicShareLinks\Exception\InvalidPublicAddressException;
 use OCP\IAppConfig;
 use OCP\IConfig;
 use Psr\Log\LoggerInterface;
@@ -36,7 +37,7 @@ final class AppSettings {
 	 * @return PublicAddress|null null when the address is not set or not valid, which turns the app off
 	 */
 	public function getPublicAddress(): ?PublicAddress {
-		$configuredAddress = $this->getConfiguredAddress();
+		$configuredAddress = $this->getPublicAddressAsEntered();
 		if ($configuredAddress === '') {
 			return null;
 		}
@@ -51,7 +52,7 @@ final class AppSettings {
 	/**
 	 * The address as the admin entered it, valid or not.
 	 */
-	public function getConfiguredAddress(): string {
+	public function getPublicAddressAsEntered(): string {
 		if ($this->isSetInConfigFile(self::PUBLIC_ADDRESS)) {
 			return trim($this->systemConfig->getSystemValueString($this->configFileKey(self::PUBLIC_ADDRESS)));
 		}

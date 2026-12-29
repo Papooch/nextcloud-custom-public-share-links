@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace OCA\CustomPublicShareLinks\Service;
 
+use OCA\CustomPublicShareLinks\Exception\InvalidPublicAddressException;
+
 /**
  * The address that share links should carry, such as "https://share.example.com". An instance is
  * always valid, so nothing else in the app has to check it.
