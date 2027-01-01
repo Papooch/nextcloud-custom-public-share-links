@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- The description in the app store starts with what the app does, and lists the `trusted_domains` requirement and the known limitations.
+- No changes to how the app works.
+
 ## 0.2.0
 
 First public release, for Nextcloud 34 and 35.

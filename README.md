@@ -1,20 +1,19 @@
 # Custom Public Share Links
 
-A Nextcloud app to rewrite public share links to use a public address.
-
-Made for people who use Nextcloud on a private address (LAN or VPN) and expose only the
-share pages on a second, public one.
-
-Nextcloud builds share links from the address shown in the browser. So a link copied at
-`https://cloud.lan` starts with `https://cloud.lan`, and has to be edited before it is shared. This app rewrites all public share links to use the public address, so:
+A Nextcloud app that replaces the private address in public share links with your public one. When you copy a link in Nextcloud, this:
 
 ```text
 https://cloud.lan/index.php/s/AbC123
 ```
-becomes
-```
+becomes this:
+```text
 https://share.example.com/index.php/s/AbC123
 ```
+
+It is made for people who use Nextcloud on a private address (LAN or VPN) and expose only the
+share pages on a second, public one. Nextcloud builds share links from the address shown in the
+browser, so without this app, every link has to be edited by hand before it is shared.
+
 Optionally, public share links in QR codes and share emails can also be rewritten.
 
 ![The settings](docs/settings.png)
